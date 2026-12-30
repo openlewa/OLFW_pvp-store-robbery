@@ -91,6 +91,22 @@ local function startRobbery(store)
     notify('Ladenueberfall: Polizei ist unterwegs.', 'inform')
 end
 
+local function dispatchPoliceToStore(store)
+    local handle, vehicle = FindFirstVehicle()
+    local success = true
+    while success do
+        if DoesEntityExist(vehicle) and GetVehicleClass(vehicle) == 18 then
+            local driver = GetPedInVehicleSeat(vehicle, -1)
+            if driver ~= 0 and not IsPedAPlayer(driver) then
+                SetVehicleSiren(vehicle, true)
+                TaskVehicleDriveToCoord(driver, vehicle, store.x, store.y, store.z, 28.0, 0, GetEntityModel(vehicle), 786603, 8.0, true)
+            end
+        end
+        success, vehicle = FindNextVehicle(handle)
+    end
+    EndFindVehicle(handle)
+end
+
 local function releasePolice(store, immediate)
     local playerId = PlayerId()
     SetPlayerWantedLevel(playerId, Config.RobberyWantedStars or 2, false)
@@ -106,6 +122,7 @@ local function releasePolice(store, immediate)
     else
         notify('Die Polizei ist am Laden angekommen.', 'error')
     end
+    dispatchPoliceToStore(store)
     robbery.released = true
 end
 
