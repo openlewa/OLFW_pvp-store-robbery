@@ -3,6 +3,7 @@ game 'gta5'
 lua54 'yes'
 
 name 'pvp-store-robbery'
+author 'openlewa'
 description 'Store robbery police timer, silent alarm, and search pinned to the shop'
 version '1.0.0'
 
